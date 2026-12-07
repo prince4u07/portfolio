@@ -1,0 +1,11 @@
+{
+  "title": "Prince Kumar Vishwakarma | Manual Tester, QA Engineer & Frontend Developer",
+  "description": "Prince Kumar Vishwakarma is a Manual Tester and aspiring QA Engineer from Mumbai, building a full-stack QA platform and a VS Code QA extension with Playwright, axe-core, React, and Flask.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
