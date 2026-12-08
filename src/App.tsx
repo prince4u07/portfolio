@@ -2,12 +2,12 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Lenis from "lenis";
 import Emblem3D from "./components/Emblem3D";
 import EmblemMark from "./components/EmblemMark";
-import Flames from "./components/Flames";
 import FluidCursor from "./components/FluidCursor";
 import Preloader from "./components/Preloader";
 import { createAmbient } from "./lib/ambient";
 import { initMotion } from "./lib/motion";
 import portrait from "./assets/portrait-cinematic.jpg";
+import fireGif from "./assets/fire-reference.gif";
 import workQaPlatform from "./assets/work-qa-platform.jpg";
 import workQaExtension from "./assets/work-qa-extension.jpg";
 import workVendor from "./assets/work-vendor.jpg";
@@ -32,8 +32,7 @@ const SOCIAL = [
 ];
 
 const ABOUT_TEXT =
-  "Currently building a full-stack QA platform that pairs manual testing discipline with automated tooling. Comfortable with SQL, Python, and modern web stacks, enabling precise validation of application behaviour and data.";
-const ABOUT_ACCENTS = new Set(["QA", "manual", "automated", "precise", "validation"]);
+  "I don't just test websites I build quality into the experiences people use. From the first requirement to the smallest interaction, I care about the details that make software feel smooth, reliable, and worth trusting.";
 
 const FACTS = [
   { value: "8.5", label: "CGPA", text: "B.Sc. Information Technology, University of Mumbai, Jai Hind College." },
@@ -44,11 +43,11 @@ const FACTS = [
 const SERVICES = [
   {
     word: "Testing",
-    items: ["Manual Testing", "Test Case Design & Execution", "Defect Reporting & Tracking", "Functional & Regression Testing", "UI & Cross-Browser Testing", "Accessibility Testing (axe-core)", "Test Automation Basics (Playwright)", "SDLC & STLC"],
+    items: ["Manual Testing", "Test Case Design", "Defect Tracking", "Regression Testing"],
   },
   {
     word: "Development",
-    items: ["JavaScript, TypeScript, Python", "React.js, Next.js, Tailwind CSS", "Node.js, FastAPI, REST APIs", "MySQL, PostgreSQL, SQL Server", "MongoDB, Firebase, Supabase", "Git, GitHub, Postman"],
+    items: ["React & TypeScript", "Node & FastAPI", "SQL Databases", "Playwright Automation"],
   },
 ];
 
@@ -424,17 +423,6 @@ export default function App() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
 
-  const words = useMemo(() => {
-    const random = seeded(9);
-    return ABOUT_TEXT.split(" ").map((word) => ({
-      word,
-      accent: ABOUT_ACCENTS.has(word),
-      dx: `${(random() - 0.5) * 90}vw`,
-      dy: `${(random() - 0.5) * 80}vh`,
-      rot: `${(random() - 0.5) * 70}deg`,
-    }));
-  }, []);
-
   // Smooth scrolling, scroll-progress variables, reveal-on-view, and custom cursor.
   useEffect(() => {
     const lenis = new Lenis({ anchors: true, lerp: 0.085 });
@@ -551,6 +539,7 @@ export default function App() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name: data.get("name"),
+          phone: data.get("phone"),
           email: data.get("email"),
           message: data.get("message"),
           _subject: `Portfolio message from ${data.get("name")}`,
@@ -700,8 +689,9 @@ export default function App() {
         <h2>Get in <em>touch</em></h2>
         <form onSubmit={submitContact}>
           <input name="name" placeholder="Your good name" required />
+          <input name="phone" type="tel" placeholder="Your number" />
           <input name="email" type="email" placeholder="Your email" required />
-          <textarea name="message" placeholder="Tell me about the role or project" required />
+          <textarea name="message" placeholder="Please type your concern here!" required />
           <button type="submit" disabled={contactStatus === "sending"}>{contactStatus === "sending" ? "Sending…" : "Submit"} <Plus /></button>
           <p className={`contact-status is-${contactStatus}`} role="status">
             {contactStatus === "sent" && "Thanks! Your message is on its way. I'll get back to you soon."}
@@ -714,7 +704,7 @@ export default function App() {
       <main>
         {/* Hero */}
         <section id="home" className="hero">
-          <i className="anchor" data-emblem="0,-0.1,0.3,0,0,0,1" data-emblem-mobile="0,-0.33,0.3,0,0,0,1" />
+          <i className="anchor" data-emblem="0,0.22,0.42,0,0,0,1" data-emblem-mobile="0,-0.2,0.36,0,0,0,1" />
           <div className="hero-rail" aria-hidden="true">
             <div>
               <span>It Was Always Going to Be This Way.</span>
@@ -737,35 +727,29 @@ export default function App() {
         </section>
 
         {/* About */}
-        <section id="about" className="about" data-progress>
-          <i className="anchor" style={{ top: "12%" }} data-emblem="0,0.2,0.72,0.25,0.7,0.35,0.95" />
-          <i className="anchor" style={{ top: "62%" }} data-emblem="-0.15,0.3,0.55,0.5,1.4,-0.6,1" />
-          <div className="about-sticky">
+        <section id="about" className="about">
+          <i className="anchor" style={{ top: "12%" }} data-emblem="0,0.2,0.72,0.25,0.7,0.35,0" />
+          <i className="anchor" style={{ top: "62%" }} data-emblem="-0.15,0.3,0.55,0.5,1.4,-0.6,0" />
+          <div className="about-intro">
             <h2 className="feel-title">
               <span><Chars text="This will" /></span>
               <em><Chars text="Feel" /></em>
               <span><Chars text="Different" /></span>
             </h2>
-            <p className="scatter" aria-label={ABOUT_TEXT}>
-              {words.map((item, index) => (
-                <span
-                  key={index}
-                  aria-hidden="true"
-                  className={item.accent ? "is-accent" : ""}
-                  style={{ "--dx": item.dx, "--dy": item.dy, "--rot": item.rot } as React.CSSProperties}
-                >
-                  {item.word}
-                </span>
-              ))}
+          </div>
+          <div className="about-copy-wrap">
+            <p className="about-copy" data-words>
+              <span className="copy-space" aria-hidden="true" />
+              <Words text={ABOUT_TEXT} />
             </p>
           </div>
         </section>
 
         {/* Facts */}
         <section className="facts">
-          <Flames id="flame-a" />
-          <i className="anchor" style={{ top: "25%" }} data-emblem="0.12,0.5,0.55,1.25,0.1,0.25,1" />
-          <i className="anchor" style={{ top: "80%" }} data-emblem="0,0.1,0.78,0,1.57,0,1" />
+          <div className="section-break-fire" aria-hidden="true"><img src={fireGif} alt="" /></div>
+          <i className="anchor" style={{ top: "25%" }} data-emblem="0,0.24,0.45,0.12,0.18,0,0.85" />
+          <i className="anchor" style={{ top: "80%" }} data-emblem="0,0.06,0.52,0.08,-0.18,0,0.75" />
           <div className="facts-inner">
             {FACTS.map((fact) => (
               <div className="fact" key={fact.value}>
@@ -777,21 +761,28 @@ export default function App() {
               </div>
             ))}
           </div>
-          <Flames id="flame-b" flip />
+          <div className="section-break-fire-2" aria-hidden="true"><img src={fireGif} alt="" /></div>
         </section>
+
+        {/* Services lead-in: the copy and oversized Legacy word hand off into the pinned skills scene. */}
+        <div className="services-intro" aria-hidden="true">
+          <div className="services-intro-inner">
+            <p>Manual testing discipline paired with automated tooling and modern web stacks, enabling precise validation of application behaviour and data to deliver reliable, high-quality software.</p>
+            <div className="services-intro-heading"><Chars text="Legacy" /></div>
+          </div>
+        </div>
 
         {/* Services, with the "fall" panel rising over it */}
         <section id="services" className="services">
-          <i className="anchor" style={{ top: "8%" }} data-emblem="0,0.62,0.3,0,0,0,0.6" />
+          <i className="anchor" style={{ top: "8%" }} data-emblem="0,0.62,0.3,0,0,0,0" />
           <i className="anchor" style={{ top: "40%" }} data-emblem="0,0.82,0.16,0,0,0,0" />
           <div className="services-sticky">
             <Room />
             <div className="pictures-services" aria-hidden="true">
               {TILES.map((tile, index) => (
-                <div className="uiux" key={index} style={{ left: tile.left, top: tile.top }}><img src={tile.image} alt="" /></div>
+                <div className="uiux" key={index}><img src={tile.image} alt="" /></div>
               ))}
             </div>
-            <p className="services-copy">Manual testing discipline paired with automated tooling and modern web stacks, enabling precise validation of application behaviour and data to deliver reliable, high-quality software.</p>
             <h2 className="services-word services-legacy" aria-label="Legacy"><Chars text="Legacy" /></h2>
             {SERVICES.map((service, index) => (
               <div className="service" key={service.word} data-i={index + 1}>

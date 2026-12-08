@@ -407,7 +407,7 @@ export default function FluidCursor() {
     const onDown = (event: MouseEvent) => {
       onMove(event);
       const color = inkColor();
-      splat(pointer.x, pointer.y, 10 * (Math.random() - 0.5), 30 * (Math.random() - 0.5), { r: color.r * 10, g: color.g * 10, b: color.b * 10 });
+      splat(pointer.x, pointer.y, Math.random() - 0.5, 2 * (Math.random() - 0.5), color);
     };
     const recolor = window.setInterval(() => (pointer.color = inkColor()), 600);
     window.addEventListener("mousemove", onMove);

@@ -79,12 +79,12 @@ export default function Emblem3D({ started }: { started: boolean }) {
     camera.position.z = 700;
 
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0xb0000c,
-      metalness: 0.92,
-      roughness: 0.2,
-      clearcoat: 1,
-      clearcoatRoughness: 0.12,
-      envMapIntensity: 1.35,
+      color: 0xbd0008,
+      metalness: 0.35,
+      roughness: 0.38,
+      clearcoat: 0.45,
+      clearcoatRoughness: 0.24,
+      envMapIntensity: 0.35,
       transparent: true,
     });
     const emblem = buildEmblem(material);

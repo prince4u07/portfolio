@@ -99,6 +99,11 @@ export function initMotion({ lenis, onWorkIndex }: Options) {
     gsap.set(".fall-panel .paper-tear.is-bottom", { rotation: 180 });
     gsap.set(".fall-copy .word > span", { yPercent: 120 });
 
+    gsap.set(".services-intro-heading", { xPercent: 80 });
+    gsap.timeline({ scrollTrigger: { trigger: ".services-intro", start: "top top", end: "bottom top", scrub: true } })
+      .to(".services-intro-heading", { xPercent: 0, ease: "none" }, 0)
+      .to(".services-intro-heading .char", { fontSize: "15.8vw", stagger: 0.06, ease: "none" }, 0);
+
     gsap.from(".services-legacy .char", {
       scale: 0.25,
       stagger: 0.06,
@@ -107,31 +112,25 @@ export function initMotion({ lenis, onWorkIndex }: Options) {
     });
 
     const services = gsap.timeline({ scrollTrigger: { trigger: ".services", start: "top top", end: "bottom bottom", scrub: 0.7 } });
-    // Fixed positions keep each skill word on screen for a real hold before the next one replaces it.
-    services
-      .to(room, { strokeDashoffset: 0, duration: 2, stagger: { amount: 1.5 } }, 0)
-      .to(".services-legacy .char > span", { yPercent: -130, duration: 1, stagger: { amount: 0.5 } }, 0.4);
+    // The reference sequences these beats end-to-end: first the room is drawn, then Legacy leaves,
+    // then each skill word gets its own non-overlapping hold before the fall panel covers everything.
+    services.to(room, { strokeDashoffset: 0, duration: 3, stagger: 0.11 }, 0);
+    services.to(".services-legacy .char > span", { yPercent: -130, duration: 1, delay: 0.5, stagger: 0.1 });
     const serviceEls = gsap.utils.toArray<HTMLElement>(".service");
     serviceEls.forEach((service, index) => {
-      const start = 1.3 + index * 2.6;
       const word = service.querySelectorAll(".services-word .char > span");
       const items = service.querySelectorAll("li .char > span");
-      services
-        .to(word, { yPercent: 0, duration: 0.8, stagger: { amount: 0.3 }, ease: "power4.out" }, start)
-        .to(items, { yPercent: 0, duration: 0.6, stagger: { amount: 0.6 } }, start);
+      services.to(word, { yPercent: 0, duration: 1, stagger: 0.03, ease: "power4.out" });
+      services.to(items, { yPercent: 0, duration: 0.6, stagger: 0.04 }, "<");
       if (index < serviceEls.length - 1) {
-        services
-          .to(word, { yPercent: -120, duration: 0.7, stagger: { amount: 0.2 } }, start + 1.9)
-          .to(items, { yPercent: -120, duration: 0.6, stagger: { amount: 0.3 } }, start + 1.9);
+        services.to(word, { yPercent: -120, duration: 1, stagger: 0.02 }, "+=0.2");
+        services.to(items, { yPercent: -120, duration: 1, stagger: 0.02 }, "<");
       }
     });
-    const fallStart = 1.3 + serviceEls.length * 2.6 + 0.2;
-    services
-      .to(".fall-panel", { yPercent: 0, duration: 2 }, fallStart)
-      .to(".fall-panel", { scale: 1, width: "100vw", duration: 0.8 })
-      .to(".fall-panel .paper-tear", { scaleY: 1, duration: 0.6 }, "<")
-      .to(".fall-copy .word > span", { yPercent: 0, duration: 0.6, stagger: { amount: 0.4 } })
-      .to({}, { duration: 0.8 });
+    services.to(".fall-panel", { yPercent: 0, duration: 2 });
+    services.to(".fall-panel", { scale: 1, width: "100vw", height: "100vh", duration: 0.6 });
+    services.to(".fall-panel .paper-tear", { scaleY: 1, duration: 0.6 });
+    services.to(".fall-copy .word > span", { yPercent: 0, duration: 0.6, stagger: 0.04 }, 18);
 
     gsap.timeline({ scrollTrigger: { trigger: ".services", start: "top top", end: "70% bottom", scrub: 1 } })
       .to(".uiux", { clipPath: "inset(0% 0% 0% 0%)", stagger: 0.08, ease: "power3.out" }, 0)
@@ -186,14 +185,14 @@ export function initMotion({ lenis, onWorkIndex }: Options) {
         .from(fact.querySelectorAll("div .word"), { opacity: 0, y: 20, filter: "blur(4px)", duration: 1, ease: "power4.out", stagger: { each: 0.05, from: "random" } }, "-=0.8");
     });
     gsap.utils.toArray<HTMLElement>("[data-words]").forEach((el) => {
-      gsap.from(el.querySelectorAll(".word > span"), {
-        yPercent: 120,
+      gsap.from(el.querySelectorAll(".word"), {
+        y: 50,
         opacity: 0,
-        filter: "blur(5px)",
-        duration: 1.2,
-        stagger: 0.04,
-        ease: "expo.out",
-        scrollTrigger: { trigger: el, start: "top 80%", toggleActions: "play none none reverse" },
+        filter: "blur(2px)",
+        duration: 1.4,
+        stagger: { each: 0.05, from: "random" },
+        ease: "power4.out",
+        scrollTrigger: { trigger: el, start: "top 85%", once: true },
       });
     });
     gsap.from(".ending h2 .char", {
