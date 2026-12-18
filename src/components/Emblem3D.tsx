@@ -79,12 +79,12 @@ export default function Emblem3D({ started }: { started: boolean }) {
     camera.position.z = 700;
 
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0xbd0008,
-      metalness: 0.35,
-      roughness: 0.38,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.24,
-      envMapIntensity: 0.35,
+      color: 0xc8000a,
+      metalness: 0.45,
+      roughness: 0.28,
+      clearcoat: 0.65,
+      clearcoatRoughness: 0.2,
+      envMapIntensity: 0.55,
       transparent: true,
     });
     const emblem = buildEmblem(material);
@@ -125,7 +125,8 @@ export default function Emblem3D({ started }: { started: boolean }) {
     const current: State = [0, 0, 0, 0, 0, 0, 0];
     let intro = 0;
     let frame = 0;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
+    let prevTime = startTime;
 
     const target = (): State => {
       if (!anchors.length) return [0, 0, 0.6, 0, 0, 0, 1];
@@ -144,8 +145,11 @@ export default function Emblem3D({ started }: { started: boolean }) {
 
     const render = () => {
       frame = requestAnimationFrame(render);
-      const delta = Math.min(clock.getDelta(), 0.05);
-      const time = clock.elapsedTime;
+      const now = performance.now();
+      const delta = Math.min((now - prevTime) / 1000, 0.05);
+      prevTime = now;
+      if (document.hidden) return;
+      const time = (now - startTime) / 1000;
       if (startedRef.current) intro = Math.min(1, intro + delta / 1.8);
 
       const goal = target();
