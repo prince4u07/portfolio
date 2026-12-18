@@ -375,9 +375,11 @@ export default function FluidCursor() {
     let last = performance.now();
     let frame = 0;
     const update = () => {
+      frame = requestAnimationFrame(update);
       const now = performance.now();
       const dt = Math.min((now - last) / 1000, 0.016666);
       last = now;
+      if (document.hidden) return;
       if (resize()) initBuffers();
       if (pointer.moved) {
         pointer.moved = false;
@@ -385,7 +387,6 @@ export default function FluidCursor() {
       }
       step(dt);
       render();
-      frame = requestAnimationFrame(update);
     };
     frame = requestAnimationFrame(update);
 
