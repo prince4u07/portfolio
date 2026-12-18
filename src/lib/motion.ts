@@ -8,11 +8,12 @@ const desktop = () => window.matchMedia("(hover: hover) and (pointer: fine)").ma
 
 // Card placement for the pinned work carousel, relative to the active card (mirrors the reference).
 function cardState(offset: number): gsap.TweenVars {
-  if (offset === 0) return { top: "25%", scale: 1, opacity: 1, pointerEvents: "auto" };
+  const mobile = window.innerWidth <= 900;
+  if (offset === 0) return { top: mobile ? "38%" : "25%", scale: 1, opacity: 1, pointerEvents: "auto" };
   if (offset === -1) return { top: "-10%", scale: 0.3, opacity: 0.4, pointerEvents: "none" };
   if (offset <= -2) return { top: "-25%", scale: 0, opacity: 0, pointerEvents: "none" };
-  if (offset === 1) return { top: "60%", scale: 0.3, opacity: 0.4, pointerEvents: "none" };
-  return { top: "80%", scale: 0.1, opacity: 0.1, pointerEvents: "none" };
+  if (offset === 1) return { top: mobile ? "68%" : "60%", scale: 0.3, opacity: 0.4, pointerEvents: "none" };
+  return { top: "82%", scale: 0.1, opacity: 0.1, pointerEvents: "none" };
 }
 
 type Options = { lenis: Lenis; onWorkIndex: (index: number) => void };
@@ -25,7 +26,71 @@ export function initMotion({ lenis, onWorkIndex }: Options) {
   };
   lenis.on("scroll", ScrollTrigger.update);
 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ctx = gsap.context(() => {
+    // ---------- Work: pinned card carousel ----------
+    const cards = gsap.utils.toArray<HTMLElement>(".work-card");
+    const count = cards.length;
+    const ring = document.querySelector<SVGCircleElement>(".work-progress circle");
+    const counter = document.querySelector<HTMLElement>(".work-progress span");
+    const backdrop = document.querySelector<HTMLImageElement>(".work-backdrop");
+    const circumference = 2 * Math.PI * 35;
+    if (ring) gsap.set(ring, { strokeDasharray: circumference, strokeDashoffset: circumference });
+    if (backdrop) gsap.set(backdrop, { opacity: 0.55 });
+    cards.forEach((card, i) => gsap.set(card, { ...cardState(i), zIndex: count - i }));
+    let current = 0;
+    const setActive = (index: number) => {
+      if (index === current) return;
+      current = index;
+      onWorkIndex(index);
+      const image = cards[index]?.querySelector("img");
+      if (backdrop && image) {
+        if (reduceMotion) {
+          backdrop.src = image.src;
+          gsap.set(backdrop, { opacity: 0.55 });
+          return;
+        }
+        gsap.to(backdrop, {
+          opacity: 0,
+          duration: 0.25,
+          overwrite: "auto",
+          onComplete: () => {
+            backdrop.src = image.src;
+            gsap.to(backdrop, { opacity: 0.55, duration: 0.6 });
+          },
+        });
+      }
+    };
+    ScrollTrigger.create({
+      trigger: ".work",
+      start: "top top",
+      end: "bottom bottom",
+      onLeaveBack: () => setActive(0),
+      onUpdate(self) {
+        const position = Math.min(self.progress * count, count - 0.0001);
+        const index = Math.floor(position);
+        cards.forEach((card, i) => {
+          const nextState = cardState(i - index);
+          if (reduceMotion) gsap.set(card, nextState);
+          else gsap.to(card, { ...nextState, duration: 0.6, ease: "power3.out", overwrite: true });
+        });
+        setActive(index);
+        if (ring) ring.style.strokeDashoffset = String(circumference * (1 - (position - index)));
+        if (counter) counter.textContent = String(index + 1).padStart(2, "0");
+      },
+    });
+
+    if (reduceMotion) {
+      gsap.set(".site-nav .char > span, .ledger .char > span, .services .char > span, .fall-copy .word > span", { yPercent: 0 });
+      gsap.set(".fall-panel", { yPercent: 0, scale: 1, width: "100vw", height: "100vh" });
+      gsap.set(".fall-panel .paper-tear", { scaleY: 1 });
+      gsap.set(".uiux", { clipPath: "inset(0% 0% 0% 0%)" });
+      gsap.set(".split-left", { xPercent: -100 });
+      gsap.set(".split-right", { xPercent: 100 });
+      gsap.set(".awards-track", { yPercent: -58, x: () => window.innerWidth * 0.06 });
+      return;
+    }
+
     // ---------- Intro, played once the preloader is dismissed ----------
     gsap.set(".site-nav .char > span, .ledger .char > span", { yPercent: 110 });
     gsap.set(".ledger .plus", { scale: 0, rotation: -180 });
@@ -99,10 +164,10 @@ export function initMotion({ lenis, onWorkIndex }: Options) {
     gsap.set(".fall-panel .paper-tear.is-bottom", { rotation: 180 });
     gsap.set(".fall-copy .word > span", { yPercent: 120 });
 
-    gsap.set(".services-intro-heading", { xPercent: 80 });
-    gsap.timeline({ scrollTrigger: { trigger: ".services-intro", start: "top top", end: "bottom top", scrub: true } })
+    gsap.set(".services-intro-heading", { xPercent: 55 });
+    gsap.timeline({ scrollTrigger: { trigger: ".services-intro", start: "top 85%", end: "bottom top", scrub: true } })
       .to(".services-intro-heading", { xPercent: 0, ease: "none" }, 0)
-      .to(".services-intro-heading .char", { fontSize: "15.8vw", stagger: 0.06, ease: "none" }, 0);
+      .to(".services-intro-heading .char", { fontSize: "14.5vw", stagger: 0.06, ease: "none" }, 0);
 
     gsap.from(".services-legacy .char", {
       scale: 0.25,
@@ -123,60 +188,21 @@ export function initMotion({ lenis, onWorkIndex }: Options) {
       services.to(word, { yPercent: 0, duration: 1, stagger: 0.03, ease: "power4.out" });
       services.to(items, { yPercent: 0, duration: 0.6, stagger: 0.04 }, "<");
       if (index < serviceEls.length - 1) {
-        services.to(word, { yPercent: -120, duration: 1, stagger: 0.02 }, "+=0.2");
+        services.to(word, { yPercent: -120, duration: 1, stagger: 0.02 }, "+=0.35");
         services.to(items, { yPercent: -120, duration: 1, stagger: 0.02 }, "<");
+      } else {
+        services.to({}, { duration: 0.35 });
       }
     });
     services.to(".fall-panel", { yPercent: 0, duration: 2 });
     services.to(".fall-panel", { scale: 1, width: "100vw", height: "100vh", duration: 0.6 });
     services.to(".fall-panel .paper-tear", { scaleY: 1, duration: 0.6 });
-    services.to(".fall-copy .word > span", { yPercent: 0, duration: 0.6, stagger: 0.04 }, 18);
+    services.to(".fall-copy .word > span", { yPercent: 0, duration: 0.6, stagger: 0.04 }, "-=0.2");
+    services.to({}, { duration: 1.1 });
 
     gsap.timeline({ scrollTrigger: { trigger: ".services", start: "top top", end: "70% bottom", scrub: 1 } })
       .to(".uiux", { clipPath: "inset(0% 0% 0% 0%)", stagger: 0.08, ease: "power3.out" }, 0)
       .fromTo(".uiux img", { yPercent: 25 }, { yPercent: -25, stagger: 0.08, ease: "none" }, 0);
-
-    // ---------- Work: pinned card carousel ----------
-    const cards = gsap.utils.toArray<HTMLElement>(".work-card");
-    const count = cards.length;
-    const ring = document.querySelector<SVGCircleElement>(".work-progress circle");
-    const counter = document.querySelector<HTMLElement>(".work-progress span");
-    const backdrop = document.querySelector<HTMLImageElement>(".work-backdrop");
-    const circumference = 2 * Math.PI * 35;
-    if (ring) gsap.set(ring, { strokeDasharray: circumference, strokeDashoffset: circumference });
-    cards.forEach((card, i) => gsap.set(card, { ...cardState(i), zIndex: count - i }));
-    let current = -2;
-    const setActive = (index: number) => {
-      if (index === current) return;
-      current = index;
-      onWorkIndex(index);
-      const image = cards[index]?.querySelector("img");
-      if (backdrop && image) {
-        gsap.to(backdrop, {
-          opacity: 0,
-          duration: 0.25,
-          overwrite: "auto",
-          onComplete: () => {
-            backdrop.src = image.src;
-            gsap.to(backdrop, { opacity: 0.55, duration: 0.6 });
-          },
-        });
-      }
-    };
-    ScrollTrigger.create({
-      trigger: ".work",
-      start: "top top",
-      end: "bottom bottom",
-      onLeaveBack: () => setActive(-1),
-      onUpdate(self) {
-        const position = Math.min(self.progress * count, count - 0.0001);
-        const index = Math.floor(position);
-        cards.forEach((card, i) => gsap.to(card, { ...cardState(i - index), duration: 0.6, ease: "power3.out", overwrite: true }));
-        setActive(index);
-        if (ring) ring.style.strokeDashoffset = String(circumference * (1 - (position - index)));
-        if (counter) counter.textContent = String(index + 1).padStart(2, "0");
-      },
-    });
 
     // ---------- Text reveals ----------
     gsap.utils.toArray<HTMLElement>(".fact").forEach((fact) => {
@@ -211,8 +237,8 @@ export function initMotion({ lenis, onWorkIndex }: Options) {
     // Process: tall parallax portrait with steps that rise in one by one.
     gsap.fromTo(".process-image", { scale: 1.25, yPercent: 6 }, { scale: 1, yPercent: -6, ease: "none", scrollTrigger: { trigger: ".process", start: "top bottom", end: "bottom top", scrub: true } });
     gsap.utils.toArray<HTMLElement>(".process-step").forEach((step) => {
-      gsap.timeline({ scrollTrigger: { trigger: step, start: "top 80%", toggleActions: "play none none reverse" } })
-        .from(step, { y: 120, opacity: 0, duration: 0.8, ease: "power4.out" })
+      gsap.timeline({ scrollTrigger: { trigger: step, start: "top 82%", toggleActions: "play none none reverse" } })
+        .from(step, { y: window.innerWidth > 900 ? 110 : 40, opacity: 0, duration: 0.8, ease: "power4.out" })
         .from(step.querySelectorAll("h3 .word > span"), { yPercent: 120, opacity: 0, filter: "blur(4px)", stagger: 0.05, duration: 0.5, ease: "power4.out" }, "-=0.4")
         .from(step.querySelectorAll("p .word > span"), { yPercent: 120, opacity: 0, stagger: 0.015, duration: 0.4, ease: "power3.out" }, "-=0.35");
     });
@@ -293,9 +319,9 @@ export function initMotion({ lenis, onWorkIndex }: Options) {
     gsap.ticker.add(tick);
     cleanups.push(() => gsap.ticker.remove(tick));
 
-    // Case study / journey panels: the close button follows the cursor while a panel is open.
+    // Journey article panel: the close button follows the cursor while the full-screen panel is open.
     listen("mousemove", (event) => {
-      const button = document.querySelector<HTMLElement>(".case-study.is-open .panel-close, .article.is-open .panel-close");
+      const button = document.querySelector<HTMLElement>(".article.is-open .panel-close");
       if (!button) return;
       const homeX = window.innerWidth * 0.97 - button.offsetWidth / 2;
       const homeY = 28 + button.offsetHeight / 2;
