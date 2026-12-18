@@ -23,7 +23,7 @@ const NAV = [
   { label: "Skills", id: "services" },
   { label: "Work", id: "work" },
   { label: "Journey", id: "journal" },
-  { label: "Contact us", id: "contact" },
+  { label: "Contact", id: "contact" },
 ];
 const SOCIAL = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/prince-vishwakarma-47818a31a" },
@@ -32,7 +32,7 @@ const SOCIAL = [
 ];
 
 const ABOUT_TEXT =
-  "I don't just test websites I build quality into the experiences people use. From the first requirement to the smallest interaction, I care about the details that make software feel smooth, reliable, and worth trusting.";
+  "I don't just test websites — I build quality into the experiences people use. From the first requirement to the smallest interaction, I care about the details that make software feel smooth, reliable, and worth trusting.";
 
 const FACTS = [
   { value: "8.5", label: "CGPA", text: "B.Sc. Information Technology, University of Mumbai, Jai Hind College." },
@@ -46,20 +46,24 @@ const SERVICES = [
     items: ["Manual Testing", "Test Case Design", "Defect Tracking", "Regression Testing"],
   },
   {
+    word: "Automation",
+    items: ["Playwright E2E", "axe-core Audits", "Form & Link Probes", "Pytest & Vitest"],
+  },
+  {
     word: "Development",
-    items: ["React & TypeScript", "Node & FastAPI", "SQL Databases", "Playwright Automation"],
+    items: ["React & TypeScript", "Next.js & Vite", "Flask & FastAPI", "SQL & PostgreSQL"],
   },
 ];
 
 const TILES = [
-  { image: portrait, left: "9%", top: "12%" },
-  { image: workQaPlatform, left: "71%", top: "9%" },
-  { image: workQaExtension, left: "34%", top: "62%" },
-  { image: workVendor, left: "64%", top: "62%" },
-  { image: workDotCom, left: "40%", top: "5%" },
-  { image: workBugTracker, left: "83%", top: "38%" },
-  { image: portrait, left: "1%", top: "36%" },
-  { image: workQaExtension, left: "52%", top: "74%" },
+  { image: portrait, left: "6%", top: "14%" },
+  { image: workQaPlatform, left: "72%", top: "10%" },
+  { image: workQaExtension, left: "12%", top: "58%" },
+  { image: workVendor, left: "66%", top: "24%" },
+  { image: workDotCom, left: "34%", top: "8%" },
+  { image: workBugTracker, left: "80%", top: "40%" },
+  { image: portrait, left: "2%", top: "36%" },
+  { image: workQaExtension, left: "44%", top: "70%" },
 ];
 
 const FALLERS = [
@@ -77,6 +81,7 @@ type Project = {
   type: string;
   text: string;
   overview: string;
+  highlights: { label: string; value: string }[];
   tags: string[];
   roles: string[];
   link?: string;
@@ -91,6 +96,11 @@ const PROJECTS: Project[] = [
     text: "A full-stack application that brings projects, test cases, automated test runs, bug tracking, reports, and AI assistance into one interface.",
     overview:
       "QA Platform manages the whole software quality workflow. Users create a project, write test cases manually or have the AI module suggest them, then run tests by hand or through a Playwright-based runner. Automated runs crawl pages, audit forms without destructive submissions, check security headers and mixed content, probe protected routes for authorization defects, and collect screenshot evidence. Findings become tracked bugs with severity, evidence, and a suggested fix, and dashboards summarize pass rates, trends, and recent runs.",
+    highlights: [
+      { label: "Architecture", value: "React 19 · Flask · PostgreSQL" },
+      { label: "Audit Engine", value: "Playwright · axe-core" },
+      { label: "Reporting", value: "Gemini AI · PDF Exports" },
+    ],
     tags: ["React 19", "Flask", "PostgreSQL", "Playwright", "axe-core", "Gemini AI"],
     roles: [
       "Playwright runner that crawls pages and collects browser evidence and screenshots",
@@ -110,6 +120,11 @@ const PROJECTS: Project[] = [
     text: "Run project checks and browser audits against any website straight from VS Code, with no account, backend, or AI key required.",
     overview:
       "QA Platform Local QA is a standalone VS Code extension. It scans source files into the Problems panel, crawls the entered website with Chrome, Edge, or Playwright Chromium, and checks accessibility, links, forms, API responses, browser errors, metadata, security headers, and performance. Results open as a report in VS Code with an optional PDF download. Everything stays on the developer's machine, and audits only visit same-origin pages.",
+    highlights: [
+      { label: "Crawl Limit", value: "Up to 100 same-origin pages" },
+      { label: "Load Guard", value: "Up to 250 localhost VUs" },
+      { label: "Distribution", value: "VSIX · GitHub Actions" },
+    ],
     tags: ["VS Code API", "JavaScript", "Playwright", "Agent Skills", "GitHub Actions"],
     roles: [
       "Run QA and Test Website commands that crawl up to 100 same-origin pages",
@@ -129,6 +144,11 @@ const PROJECTS: Project[] = [
     text: "Analyzed and validated vendor, sales, and inventory data (~1,000 records) to assess profitability, pricing efficiency, and inventory turnover.",
     overview:
       "An end-to-end data analysis project. Vendor, sales, and inventory data was cleansed by identifying and removing inaccurate records (zero-sales and loss-making transactions), improving data reliability before analysis.",
+    highlights: [
+      { label: "Dataset", value: "~1,000 Validated Records" },
+      { label: "Query Layer", value: "SQLite · Python EDA" },
+      { label: "Visualization", value: "Power BI Dashboards" },
+    ],
     tags: ["Python", "SQLite", "Power BI", "Data Validation"],
     roles: [
       "Cleansed ~1,000 records by removing zero-sales and loss-making transactions",
@@ -146,6 +166,11 @@ const PROJECTS: Project[] = [
     text: "Co-developing the official club website in React.js and Next.js, with responsive UI components verified across devices and browsers.",
     overview:
       "As Frontend Developer for Dot Com Club at Jai Hind College, I co-develop the official club website in React.js and Next.js, building responsive UI components that are verified across devices and browsers.",
+    highlights: [
+      { label: "Stack", value: "React.js · Next.js" },
+      { label: "Tenure", value: "2+ Years · Active" },
+      { label: "Verification", value: "Cross-Device & Browser QA" },
+    ],
     tags: ["React.js", "Next.js", "Responsive UI", "GitHub"],
     roles: [
       "Built responsive UI components verified across devices and browsers",
@@ -162,6 +187,11 @@ const PROJECTS: Project[] = [
     text: "Executed manual test cases across functional, UI, and regression testing for web applications spanning multiple release cycles.",
     overview:
       "A 3-month Manual Testing internship at Meta Material Circular Market. I designed and documented test cases and scenarios directly from requirement documents, maximizing coverage and traceability, and partnered with developers in defect triage and status reviews.",
+    highlights: [
+      { label: "Duration", value: "3 Months (Apr – Jul 2026)" },
+      { label: "Coverage", value: "Functional · UI · Regression" },
+      { label: "Process", value: "Defect Triage & Sign-off" },
+    ],
     tags: ["Manual Testing", "Regression", "Cross-Browser", "Defect Tracking"],
     roles: [
       "Executed functional, UI, and regression test cases across release cycles",
@@ -172,8 +202,6 @@ const PROJECTS: Project[] = [
     ],
   },
 ];
-
-const GALLERY_CROPS = ["50% 50%", "15% 30%", "85% 70%"];
 
 const JOURNAL = [
   {
@@ -221,10 +249,10 @@ const PROCESS = [
 ];
 
 const AWARDS = [
-  { title: "B.Sc. IT.", date: "8.5 CGPA", issuer: "University of Mumbai · Jai Hind College", tone: "award-ice" },
-  { title: "QA Internship.", date: "Apr – Jul 2026", issuer: "Meta Material Circular Market", tone: "award-coral" },
-  { title: "Class XII.", date: "2024 · 69.6%", issuer: "CBSE · Kendriya Vidyalaya No. 2, Colaba", tone: "award-violet" },
-  { title: "Class X.", date: "2022 · 81%", issuer: "CBSE · Kendriya Vidyalaya No. 2, Colaba", tone: "award-bone" },
+  { title: "B.Sc. IT.", date: "8.5 CGPA", badge: "Jai Hind.", issuer: "University of Mumbai · Jai Hind College", tone: "award-ice" },
+  { title: "QA Internship.", date: "Apr – Jul 2026", badge: "Circular Market.", issuer: "Meta Material Circular Market", tone: "award-coral" },
+  { title: "Class XII.", date: "2024 · 69.6%", badge: "Science & CS.", issuer: "CBSE · Kendriya Vidyalaya No. 2, Colaba", tone: "award-violet" },
+  { title: "Class X.", date: "2022 · 81%", badge: "CBSE Board.", issuer: "CBSE · Kendriya Vidyalaya No. 2, Colaba", tone: "award-bone" },
 ];
 
 function Plus({ className = "" }: { className?: string }) {
@@ -417,7 +445,7 @@ export default function App() {
   const [soundOn, setSoundOn] = useState(false);
   const [activeProject, setActiveProject] = useState<number | null>(null);
   const [activePost, setActivePost] = useState<number | null>(null);
-  const [workIndex, setWorkIndex] = useState(-1);
+  const [workIndex, setWorkIndex] = useState(0);
   const lenisRef = useRef<Lenis | null>(null);
   const ambient = useMemo(() => createAmbient(), []);
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -518,10 +546,15 @@ export default function App() {
     setSoundOn(ambient.playing);
   };
 
+  const openContact = () => {
+    setContactStatus("idle");
+    setContactOpen(true);
+  };
+
   const goTo = (id: string) => {
     setMenuOpen(false);
     if (id === "contact") {
-      setContactOpen(true);
+      openContact();
       return;
     }
     window.setTimeout(() => lenisRef.current?.scrollTo(`#${id}`, { duration: 1.8 }), 350);
@@ -590,20 +623,28 @@ export default function App() {
           ))}
         </ul>
       </nav>
-      <button className="connect" onClick={() => setContactOpen(true)}>
+      <button className="connect" onClick={openContact}>
         <span className="connect-icon"><img src={portrait} alt="" /></span>
         <span className="connect-text">
-          <span className="connect-live">Online <i /></span>
+          <span className="connect-live">Available <i /></span>
           <span className="connect-cta">Let&apos;s Connect</span>
         </span>
       </button>
       <button className={`menu-toggle ${menuOpen ? "is-open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen}>
         <span /><span />
       </button>
-      <button className={`soundwave ${soundOn ? "is-on" : ""}`} onClick={toggleSound} aria-label={soundOn ? "Mute ambient sound" : "Play ambient sound"}>
-        {Array.from({ length: 40 }, (_, index) => (
-          <span key={index} style={{ animationDelay: `${(index * 97) % 900}ms`, height: `${30 + ((index * 37) % 70)}%` }} />
-        ))}
+      <button
+        className={`soundwave ${soundOn ? "is-on" : ""}`}
+        onClick={toggleSound}
+        aria-label={soundOn ? "Mute ambient sound" : "Play ambient sound"}
+        title={soundOn ? "Mute ambient sound" : "Play ambient sound"}
+      >
+        <span className="soundwave-bars" aria-hidden="true">
+          {Array.from({ length: 32 }, (_, index) => (
+            <span key={index} style={{ animationDelay: `${(index * 97) % 900}ms`, height: `${30 + ((index * 37) % 70)}%` }} />
+          ))}
+        </span>
+        <small className="soundwave-label">{soundOn ? "Sound" : "Muted"}</small>
       </button>
       <div className="ledger" aria-hidden="true">
         <Plus /><p><Chars text="Tension" /></p><Plus /><p><Chars text="Immersion" /></p><Plus /><p><Chars text="Impact" /></p><Plus />
@@ -626,6 +667,16 @@ export default function App() {
         </div>
       </div>
 
+      {/* Shared backdrop for left-side drawers */}
+      <div
+        className={`panel-backdrop ${contactOpen || activeProject !== null ? "is-open" : ""}`}
+        onClick={() => {
+          setContactOpen(false);
+          setActiveProject(null);
+        }}
+        aria-hidden="true"
+      />
+
       {/* Case study panel */}
       <div className={`case-study ${project ? "is-open" : ""}`} role="dialog" aria-label={project ? `${project.name} case study` : undefined} aria-hidden={!project} data-lenis-prevent>
         {project && (
@@ -633,7 +684,7 @@ export default function App() {
             <button className="panel-close" onClick={() => setActiveProject(null)} aria-label="Close case study"><Plus /></button>
             <img className="case-backdrop" src={project.image} alt="" />
             <div className="case-hero">
-              <img src={project.image} alt={`${project.name} hero`} />
+              <img src={project.image} alt={`${project.name} interface preview`} />
             </div>
             <div className="case-head">
               <p className="case-meta"><span>{project.type}</span><span>{project.date}</span></p>
@@ -644,17 +695,20 @@ export default function App() {
                 {project.link && <a className="case-link" href={project.link} target="_blank" rel="noreferrer">View on GitHub <Plus /></a>}
               </div>
             </div>
-            <section className="case-gallery">
-              <h3>Gallery</h3>
-              <div className="case-grid">
-                {GALLERY_CROPS.map((position, index) => (
-                  <span key={position} className={index === 0 ? "is-wide" : ""} style={{ backgroundImage: `url(${project.image})`, backgroundPosition: position }} />
+            <section className="case-specs">
+              <h3>Project Scope</h3>
+              <div className="case-spec-grid">
+                {project.highlights.map((item) => (
+                  <div className="case-spec" key={item.label}>
+                    <span>{item.label}</span>
+                    <strong>{item.value}</strong>
+                  </div>
                 ))}
               </div>
             </section>
             <section className="case-role">
               <h3>Contribution</h3>
-              <ul>{project.roles.map((role, index) => <li key={role}><span>0{index + 1}</span>{role}</li>)}</ul>
+              <ul>{project.roles.map((role, index) => <li key={role}><span>{String(index + 1).padStart(2, "0")}</span>{role}</li>)}</ul>
             </section>
             <button className="case-next" onClick={() => setActiveProject(((activeProject ?? 0) + 1) % PROJECTS.length)}>
               <span>Next project</span>
@@ -681,18 +735,18 @@ export default function App() {
       </div>
 
       {/* Contact modal */}
-      <div className={`contact-modal ${contactOpen ? "is-open" : ""}`} aria-hidden={!contactOpen} role="dialog" aria-label="Get in touch">
+      <div className={`contact-modal ${contactOpen ? "is-open" : ""}`} aria-hidden={!contactOpen} role="dialog" aria-label="Get in touch" data-lenis-prevent>
         <img src={portrait} alt="" className="contact-bg" />
         <button className="contact-close" onClick={() => setContactOpen(false)} aria-label="Close contact form">
           <Plus />
         </button>
         <h2>Get in <em>touch</em></h2>
-        <form onSubmit={submitContact}>
-          <input name="name" placeholder="Your good name" required />
-          <input name="phone" type="tel" placeholder="Your number" />
-          <input name="email" type="email" placeholder="Your email" required />
-          <textarea name="message" placeholder="Please type your concern here!" required />
-          <button type="submit" disabled={contactStatus === "sending"}>{contactStatus === "sending" ? "Sending…" : "Submit"} <Plus /></button>
+        <form onSubmit={submitContact} onInput={() => contactStatus !== "idle" && setContactStatus("idle")}>
+          <input name="name" placeholder="Your full name" required />
+          <input name="phone" type="tel" placeholder="Phone number (optional)" />
+          <input name="email" type="email" placeholder="Your email address" required />
+          <textarea name="message" placeholder="Tell me about the role or project..." required />
+          <button type="submit" disabled={contactStatus === "sending"}>{contactStatus === "sending" ? "Sending…" : "Send Message"} <Plus /></button>
           <p className={`contact-status is-${contactStatus}`} role="status">
             {contactStatus === "sent" && "Thanks! Your message is on its way. I'll get back to you soon."}
             {contactStatus === "error" && <>Couldn&apos;t send right now. Email me directly at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
@@ -704,7 +758,7 @@ export default function App() {
       <main>
         {/* Hero */}
         <section id="home" className="hero">
-          <i className="anchor" data-emblem="0,0.22,0.42,0,0,0,1" data-emblem-mobile="0,-0.2,0.36,0,0,0,1" />
+          <i className="anchor" data-emblem="0,-0.28,0.28,0.14,0,0,0.88" data-emblem-mobile="0,-0.34,0.24,0.14,0,0,0.85" />
           <div className="hero-rail" aria-hidden="true">
             <div>
               <span>It Was Always Going to Be This Way.</span>
@@ -715,9 +769,12 @@ export default function App() {
             <img src={portrait} alt={`Portrait of ${NAME}`} />
           </div>
           <div className="hero-shade" aria-hidden="true" />
-          <p className="hero-intro">
-            Detail-oriented B.Sc. Information Technology student with hands-on QA experience. I design test cases, execute functional, regression, UI and cross-browser testing, and track defects through resolution.
-          </p>
+          <div className="hero-intro-wrap">
+            <p className="hero-eyebrow"><span>{NAME}</span><i>·</i><span>Mumbai</span></p>
+            <p className="hero-intro">
+              Detail-oriented B.Sc. Information Technology student with hands-on QA experience. I design test cases, execute functional, regression, UI and cross-browser testing, and track defects through resolution.
+            </p>
+          </div>
           <div className="hero-roles">
             <span>Manual tester</span>
             <span>Aspiring QA engineer</span>
@@ -780,7 +837,7 @@ export default function App() {
             <Room />
             <div className="pictures-services" aria-hidden="true">
               {TILES.map((tile, index) => (
-                <div className="uiux" key={index}><img src={tile.image} alt="" /></div>
+                <div className="uiux" key={index} style={{ left: tile.left, top: tile.top }}><img src={tile.image} alt="" /></div>
               ))}
             </div>
             <h2 className="services-word services-legacy" aria-label="Legacy"><Chars text="Legacy" /></h2>
@@ -813,22 +870,27 @@ export default function App() {
         </section>
 
         {/* Work: pinned card carousel */}
-        <section id="work" className="work" style={{ height: `${(PROJECTS.length + 1) * 100}vh` }}>
+        <section id="work" className="work" style={{ height: `${PROJECTS.length * 100}vh` }}>
           <i className="anchor" style={{ top: "2%" }} data-emblem="0,0.9,0.1,0,0,0,0" />
           <i className="anchor" style={{ top: "98%" }} data-emblem="0,-0.6,0.3,0,0,0,0" />
           <div className="work-stage">
             <img className="work-backdrop" src={PROJECTS[0].image} alt="" />
             <div className="work-copy" key={workIndex}>
-              <h2><Words text={workIndex < 0 ? "My work" : PROJECTS[workIndex].name} step={0.035} /></h2>
-              <p><Words text={workIndex < 0 ? "Scroll down for more" : PROJECTS[workIndex].text} step={0.018} /></p>
+              <div className="work-copy-title">
+                <span className="work-kicker">{PROJECTS[Math.max(0, workIndex)].type}</span>
+                <h2><Words text={PROJECTS[Math.max(0, workIndex)].name} step={0.035} /></h2>
+              </div>
+              <p><Words text={PROJECTS[Math.max(0, workIndex)].text} step={0.018} /></p>
             </div>
             <div className="work-progress" aria-hidden="true">
               <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35" /></svg>
               <span>01</span>
+              <small>/ {String(PROJECTS.length).padStart(2, "0")}</small>
             </div>
             {PROJECTS.map((item, index) => (
               <button className="work-card" key={item.name} data-cursor="view" onClick={() => setActiveProject(index)} aria-label={`View ${item.name} case study`}>
                 <img src={item.image} alt={`${item.name} project preview`} />
+                <span className="work-card-badge">Case study ↗</span>
               </button>
             ))}
           </div>
@@ -844,8 +906,9 @@ export default function App() {
           </div>
           <p className="process-para" data-words><Words text="Every release is approached with intention, not assumptions. Seeking a Manual Tester / QA Engineer role, comfortable with SQL, Python, and modern web stacks, enabling precise validation of application behaviour and data." /></p>
           <div className="process-steps">
-            {PROCESS.map((step) => (
+            {PROCESS.map((step, index) => (
               <div className="process-step" key={step.title}>
+                <span className="process-index">{String(index + 1).padStart(2, "0")}</span>
                 <h3><Words text={step.title} /></h3>
                 <p><Words text={step.text} /></p>
               </div>
@@ -863,9 +926,10 @@ export default function App() {
           <div className="journal-grid">
             {JOURNAL.map((item, index) => (
               <button className="post" key={item.title} data-cursor="view" onClick={() => setActivePost(index)}>
-                <span className="post-image"><img src={item.image} alt="" /></span>
+                <span className="post-image"><img className={item.image === portrait ? "is-portrait" : ""} src={item.image} alt="" /></span>
                 <h3>{item.title}</h3>
                 <time>{item.date}</time>
+                <span className="post-cta">Read story ↗</span>
               </button>
             ))}
           </div>
@@ -881,7 +945,7 @@ export default function App() {
               {AWARDS.map((award) => (
                 <div className={`award ${award.tone}`} key={award.title}>
                   <b>PV.</b>
-                  <h3>{award.title}<br />{award.date}<br /><strong>Prince.</strong></h3>
+                  <h3>{award.title}<br />{award.date}<br /><strong>{award.badge}</strong></h3>
                   <p>{NAME}</p>
                   <small>{award.issuer}</small>
                 </div>
@@ -902,7 +966,7 @@ export default function App() {
         <section id="contact" className="ending">
           <i className="anchor" style={{ top: "10%" }} data-emblem="0,-0.9,0.4,0,0,0,0" />
           <h2 aria-label="Every great story needs a powerful Ending."><Chars text="Every great story needs a powerful" /> <em><Chars text="Ending." /></em></h2>
-          <button className="cta-ring" onClick={() => setContactOpen(true)}>
+          <button className="cta-ring" onClick={openContact}>
             <ThornRing />
             <span className="cta-label">Let&apos;s be <em>Creative</em></span>
           </button>
@@ -916,8 +980,17 @@ export default function App() {
               <span>It Was Always Going to Be This Way.</span>
             </div>
           </div>
-          <p className="sr-only">© 2026 {NAME}. <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-          <div className="footer-tab">Open to QA roles</div>
+          <div className="footer-meta">
+            <span>© 2026 {NAME} · Mumbai, India</span>
+            <div className="footer-links">
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              {SOCIAL.slice(0, 2).map((item) => (
+                <a key={item.label} href={item.href} target="_blank" rel="noreferrer">{item.label}</a>
+              ))}
+              <button type="button" onClick={() => lenisRef.current?.scrollTo("#home", { duration: 1.8 })}>Back to top ↑</button>
+            </div>
+          </div>
+          <button type="button" className="footer-tab" onClick={openContact}>Open to QA roles</button>
         </footer>
       </main>
     </div>
