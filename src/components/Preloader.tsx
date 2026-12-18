@@ -11,7 +11,7 @@ export default function Preloader({ onEnter }: { onEnter: () => void }) {
     const start = performance.now();
     let frame = 0;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / 2600);
+      const t = Math.min(1, (now - start) / 1700);
       setCount(Math.round((1 - Math.pow(1 - t, 3)) * 100));
       if (t < 1) frame = requestAnimationFrame(tick);
     };
@@ -53,8 +53,9 @@ export default function Preloader({ onEnter }: { onEnter: () => void }) {
         ))}
       </div>
       <div className="preloader-content">
+        <p className="preloader-kicker">Prince Kumar Vishwakarma · Portfolio</p>
         <div className="preloader-count">{String(count).padStart(3, "0")}</div>
-        <p className="preloader-hint">Click anywhere to enter the experience</p>
+        <p className="preloader-hint">Click anywhere to enter</p>
       </div>
     </div>
   );
