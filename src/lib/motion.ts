@@ -94,10 +94,10 @@ export function initMotion({ lenis, onWorkIndex }: Options) {
     // ---------- Intro, played once the preloader is dismissed ----------
     gsap.set(".site-nav .char > span, .ledger .char > span", { yPercent: 110 });
     gsap.set(".ledger .plus", { scale: 0, rotation: -180 });
-    const intro = gsap.timeline({ paused: true, delay: 0.8 })
-      .to(".site-nav .char > span", { yPercent: 0, duration: 0.8, ease: "power3.out", stagger: { amount: 0.8 } })
-      .to(".ledger .char > span", { yPercent: 0, duration: 0.8, ease: "power3.out", stagger: 0.03 }, "<0.2")
-      .to(".ledger .plus", { scale: 1, rotation: 0, duration: 1, ease: "power3.out", stagger: 0.08 }, "<");
+    const intro = gsap.timeline({ paused: true, delay: 0.35 })
+      .to(".site-nav .char > span", { yPercent: 0, duration: 0.6, ease: "power3.out", stagger: { amount: 0.45 } })
+      .to(".ledger .char > span", { yPercent: 0, duration: 0.6, ease: "power3.out", stagger: 0.02 }, "<0.15")
+      .to(".ledger .plus", { scale: 1, rotation: 0, duration: 0.7, ease: "power3.out", stagger: 0.05 }, "<");
     const experience = document.querySelector(".experience");
     const playIntro = () => {
       if (!experience?.classList.contains("is-started") || intro.progress() > 0) return;
@@ -131,10 +131,10 @@ export function initMotion({ lenis, onWorkIndex }: Options) {
       opacity: 0,
       scale: 0.5,
       transformOrigin: "50% 100%",
-      duration: 1.2,
+      duration: 0.9,
       ease: "power3.out",
-      stagger: { each: 0.05, from: "random" },
-      scrollTrigger: { trigger: ".about", start: "top 50%", toggleActions: "play none none reverse" },
+      stagger: { each: 0.04, from: "random" },
+      scrollTrigger: { trigger: ".about", start: "top 68%", toggleActions: "play none none reverse" },
     });
 
     // Logo card spins continuously and speeds up on hover.
@@ -176,88 +176,87 @@ export function initMotion({ lenis, onWorkIndex }: Options) {
       scrollTrigger: { trigger: ".services", start: "top bottom", end: "top top", scrub: true },
     });
 
-    const services = gsap.timeline({ scrollTrigger: { trigger: ".services", start: "top top", end: "bottom bottom", scrub: 0.7 } });
-    // The reference sequences these beats end-to-end: first the room is drawn, then Legacy leaves,
-    // then each skill word gets its own non-overlapping hold before the fall panel covers everything.
-    services.to(room, { strokeDashoffset: 0, duration: 3, stagger: 0.11 }, 0);
-    services.to(".services-legacy .char > span", { yPercent: -130, duration: 1, delay: 0.5, stagger: 0.1 });
+    const services = gsap.timeline({ scrollTrigger: { trigger: ".services", start: "top top", end: "bottom bottom", scrub: 0.5 } });
+    // Draw the wireframe room right away as Legacy lifts out, keeping every skill beat tight and responsive.
+    services.to(room, { strokeDashoffset: 0, duration: 1.4, stagger: 0.05 }, 0);
+    services.to(".services-legacy .char > span", { yPercent: -130, duration: 0.7, stagger: 0.06 }, 0.8);
     const serviceEls = gsap.utils.toArray<HTMLElement>(".service");
     serviceEls.forEach((service, index) => {
       const word = service.querySelectorAll(".services-word .char > span");
       const items = service.querySelectorAll("li .char > span");
-      services.to(word, { yPercent: 0, duration: 1, stagger: 0.03, ease: "power4.out" });
-      services.to(items, { yPercent: 0, duration: 0.6, stagger: 0.04 }, "<");
+      services.to(word, { yPercent: 0, duration: 0.65, stagger: 0.025, ease: "power4.out" });
+      services.to(items, { yPercent: 0, duration: 0.45, stagger: 0.03 }, "<");
       if (index < serviceEls.length - 1) {
-        services.to(word, { yPercent: -120, duration: 1, stagger: 0.02 }, "+=0.35");
-        services.to(items, { yPercent: -120, duration: 1, stagger: 0.02 }, "<");
+        services.to(word, { yPercent: -120, duration: 0.55, stagger: 0.015 }, "+=0.25");
+        services.to(items, { yPercent: -120, duration: 0.55, stagger: 0.015 }, "<");
       } else {
-        services.to({}, { duration: 0.35 });
+        services.to({}, { duration: 0.25 });
       }
     });
-    services.to(".fall-panel", { yPercent: 0, duration: 2 });
-    services.to(".fall-panel", { scale: 1, width: "100vw", height: "100vh", duration: 0.6 });
-    services.to(".fall-panel .paper-tear", { scaleY: 1, duration: 0.6 });
-    services.to(".fall-copy .word > span", { yPercent: 0, duration: 0.6, stagger: 0.04 }, "-=0.2");
-    services.to({}, { duration: 1.1 });
+    services.to(".fall-panel", { yPercent: 0, duration: 1.1 });
+    services.to(".fall-panel", { scale: 1, width: "100vw", height: "100vh", duration: 0.45 });
+    services.to(".fall-panel .paper-tear", { scaleY: 1, duration: 0.4 });
+    services.to(".fall-copy .word > span", { yPercent: 0, duration: 0.45, stagger: 0.03 }, "-=0.2");
+    services.to({}, { duration: 0.45 });
 
-    gsap.timeline({ scrollTrigger: { trigger: ".services", start: "top top", end: "70% bottom", scrub: 1 } })
-      .to(".uiux", { clipPath: "inset(0% 0% 0% 0%)", stagger: 0.08, ease: "power3.out" }, 0)
-      .fromTo(".uiux img", { yPercent: 25 }, { yPercent: -25, stagger: 0.08, ease: "none" }, 0);
+    gsap.timeline({ scrollTrigger: { trigger: ".services", start: "top 80%", end: "60% bottom", scrub: 0.8 } })
+      .to(".uiux", { clipPath: "inset(0% 0% 0% 0%)", stagger: 0.06, ease: "power3.out" }, 0)
+      .fromTo(".uiux img", { yPercent: 25 }, { yPercent: -25, stagger: 0.06, ease: "none" }, 0);
 
     // ---------- Text reveals ----------
     gsap.utils.toArray<HTMLElement>(".fact").forEach((fact) => {
-      gsap.timeline({ scrollTrigger: { trigger: fact, start: "top center", once: true } })
-        .from(fact.querySelectorAll("strong .char"), { opacity: 0, y: 50, filter: "blur(4px)", duration: 1.4, ease: "expo.out", stagger: { each: 0.04, from: "random" } })
-        .from(fact.querySelectorAll("div .word"), { opacity: 0, y: 20, filter: "blur(4px)", duration: 1, ease: "power4.out", stagger: { each: 0.05, from: "random" } }, "-=0.8");
+      gsap.timeline({ scrollTrigger: { trigger: fact, start: "top 78%", once: true } })
+        .from(fact.querySelectorAll("strong .char"), { opacity: 0, y: 40, filter: "blur(4px)", duration: 1.0, ease: "expo.out", stagger: { each: 0.035, from: "random" } })
+        .from(fact.querySelectorAll("div .word"), { opacity: 0, y: 16, filter: "blur(4px)", duration: 0.8, ease: "power4.out", stagger: { each: 0.04, from: "random" } }, "-=0.65");
     });
     gsap.utils.toArray<HTMLElement>("[data-words]").forEach((el) => {
       gsap.from(el.querySelectorAll(".word"), {
-        y: 50,
+        y: 36,
         opacity: 0,
         filter: "blur(2px)",
-        duration: 1.4,
-        stagger: { each: 0.05, from: "random" },
+        duration: 1.0,
+        stagger: { each: 0.04, from: "random" },
         ease: "power4.out",
-        scrollTrigger: { trigger: el, start: "top 85%", once: true },
+        scrollTrigger: { trigger: el, start: "top 90%", once: true },
       });
     });
     gsap.from(".ending h2 .char", {
-      y: 150,
+      y: 110,
       opacity: 0,
       rotateX: -90,
-      scale: 0.7,
+      scale: 0.75,
       filter: "blur(4px)",
       color: "#990000",
-      duration: 0.8,
+      duration: 0.7,
       stagger: 0.01,
       ease: "expo.out",
-      scrollTrigger: { trigger: ".ending", start: "top 75%" },
+      scrollTrigger: { trigger: ".ending", start: "top 85%" },
     });
 
     // Process: tall parallax portrait with steps that rise in one by one.
     gsap.fromTo(".process-image", { scale: 1.25, yPercent: 6 }, { scale: 1, yPercent: -6, ease: "none", scrollTrigger: { trigger: ".process", start: "top bottom", end: "bottom top", scrub: true } });
     gsap.utils.toArray<HTMLElement>(".process-step").forEach((step) => {
-      gsap.timeline({ scrollTrigger: { trigger: step, start: "top 82%", toggleActions: "play none none reverse" } })
-        .from(step, { y: window.innerWidth > 900 ? 110 : 40, opacity: 0, duration: 0.8, ease: "power4.out" })
-        .from(step.querySelectorAll("h3 .word > span"), { yPercent: 120, opacity: 0, filter: "blur(4px)", stagger: 0.05, duration: 0.5, ease: "power4.out" }, "-=0.4")
-        .from(step.querySelectorAll("p .word > span"), { yPercent: 120, opacity: 0, stagger: 0.015, duration: 0.4, ease: "power3.out" }, "-=0.35");
+      gsap.timeline({ scrollTrigger: { trigger: step, start: "top 88%", toggleActions: "play none none reverse" } })
+        .from(step, { y: window.innerWidth > 900 ? 70 : 32, opacity: 0, duration: 0.65, ease: "power4.out" })
+        .from(step.querySelectorAll("h3 .word > span"), { yPercent: 120, opacity: 0, filter: "blur(4px)", stagger: 0.04, duration: 0.45, ease: "power4.out" }, "-=0.35")
+        .from(step.querySelectorAll("p .word > span"), { yPercent: 120, opacity: 0, stagger: 0.012, duration: 0.35, ease: "power3.out" }, "-=0.3");
     });
 
-    // Journal: the middle card starts high and settles into the row.
+    // Journal: the middle card starts slightly elevated over the process overlap and settles into the row.
     if (window.innerWidth > 900) {
-      gsap.fromTo(".post:nth-child(2)", { yPercent: -90 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".journal", start: "top 10%", end: "120% bottom", scrub: true } });
+      gsap.fromTo(".post:nth-child(2)", { yPercent: -28 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".journal", start: "top 65%", end: "bottom 85%", scrub: true } });
     }
 
     // Education: curtain opens, milestone cards glide past, curtain closes.
     const track = document.querySelector<HTMLElement>(".awards-track");
     if (track) {
       gsap.set(track, { yPercent: -58 });
-      gsap.timeline({ scrollTrigger: { trigger: ".awards", start: "top top", end: "bottom bottom", scrub: 0.4, invalidateOnRefresh: true } })
-        .to(".split-left", { xPercent: -100, ease: "none", duration: 1 }, 0)
-        .to(".split-right", { xPercent: 100, ease: "none", duration: 1 }, 0)
-        .fromTo(track, { x: () => window.innerWidth }, { x: () => window.innerWidth * 0.5 - track.scrollWidth, ease: "none", duration: 3 }, 0.6)
-        .to(".split-left", { xPercent: 0, ease: "none", duration: 1 }, 3.4)
-        .to(".split-right", { xPercent: 0, ease: "none", duration: 1 }, 3.4);
+      gsap.timeline({ scrollTrigger: { trigger: ".awards", start: "top top", end: "bottom bottom", scrub: 0.35, invalidateOnRefresh: true } })
+        .to(".split-left", { xPercent: -100, ease: "none", duration: 0.65 }, 0)
+        .to(".split-right", { xPercent: 100, ease: "none", duration: 0.65 }, 0)
+        .fromTo(track, { x: () => window.innerWidth * 0.85 }, { x: () => window.innerWidth * 0.35 - track.scrollWidth, ease: "none", duration: 1.9 }, 0.35)
+        .to(".split-left", { xPercent: 0, ease: "none", duration: 0.65 }, 2.0)
+        .to(".split-right", { xPercent: 0, ease: "none", duration: 0.65 }, 2.0);
     }
   });
   cleanups.push(() => ctx.revert());
