@@ -11,7 +11,7 @@ export default function Preloader({ onEnter }: { onEnter: () => void }) {
     const start = performance.now();
     let frame = 0;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / 1700);
+      const t = Math.min(1, (now - start) / 1000);
       setCount(Math.round((1 - Math.pow(1 - t, 3)) * 100));
       if (t < 1) frame = requestAnimationFrame(tick);
     };
