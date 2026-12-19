@@ -15,7 +15,7 @@ import workDotCom from "./assets/work-dotcom.jpg";
 import workBugTracker from "./assets/work-bugtracker.jpg";
 
 const NAME = "Prince Kumar Vishwakarma";
-const EMAIL = "princevishwakarma06224@gmail.com";
+const CONTACT_INBOX = "princevishwakarma06224@gmail.com";
 const GITHUB = "https://github.com/prince4u07";
 const NAV = [
   { label: "Home", id: "home" },
@@ -28,7 +28,6 @@ const NAV = [
 const SOCIAL = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/prince-vishwakarma-47818a31a" },
   { label: "GitHub", href: GITHUB },
-  { label: "E-mail", href: `mailto:${EMAIL}` },
 ];
 
 const ABOUT_TEXT =
@@ -567,7 +566,7 @@ export default function App() {
     const data = new FormData(form);
     setContactStatus("sending");
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INBOX}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -662,7 +661,7 @@ export default function App() {
           ))}
         </div>
         <div className="menu-footer">
-          <div><p>My e-mail</p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
+          <div><p>Location</p><span>Mumbai, India</span></div>
           <div><p>Social</p><span>{SOCIAL.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}</span></div>
         </div>
       </div>
@@ -749,10 +748,9 @@ export default function App() {
           <button type="submit" disabled={contactStatus === "sending"}>{contactStatus === "sending" ? "Sending…" : "Send Message"} <Plus /></button>
           <p className={`contact-status is-${contactStatus}`} role="status">
             {contactStatus === "sent" && "Thanks! Your message is on its way. I'll get back to you soon."}
-            {contactStatus === "error" && <>Couldn&apos;t send right now. Email me directly at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
+            {contactStatus === "error" && "Couldn't send right now. Please try again in a moment."}
           </p>
         </form>
-        <a className="contact-direct" href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </div>
 
       <main>
@@ -796,7 +794,6 @@ export default function App() {
           </div>
           <div className="about-copy-wrap">
             <p className="about-copy" data-words>
-              <span className="copy-space" aria-hidden="true" />
               <Words text={ABOUT_TEXT} />
             </p>
           </div>
@@ -870,7 +867,7 @@ export default function App() {
         </section>
 
         {/* Work: pinned card carousel */}
-        <section id="work" className="work" style={{ height: `${PROJECTS.length * 100}vh` }}>
+        <section id="work" className="work" style={{ height: `${PROJECTS.length * 70}vh` }}>
           <i className="anchor" style={{ top: "2%" }} data-emblem="0,0.9,0.1,0,0,0,0" />
           <i className="anchor" style={{ top: "98%" }} data-emblem="0,-0.6,0.3,0,0,0,0" />
           <div className="work-stage">
@@ -983,8 +980,7 @@ export default function App() {
           <div className="footer-meta">
             <span>© 2026 {NAME} · Mumbai, India</span>
             <div className="footer-links">
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              {SOCIAL.slice(0, 2).map((item) => (
+              {SOCIAL.map((item) => (
                 <a key={item.label} href={item.href} target="_blank" rel="noreferrer">{item.label}</a>
               ))}
               <button type="button" onClick={() => lenisRef.current?.scrollTo("#home", { duration: 1.8 })}>Back to top ↑</button>
