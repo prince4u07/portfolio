@@ -163,6 +163,7 @@
 .contact-modal h2 { position: relative; margin-bottom: 2.5vh; font-size: clamp(2.8rem, 4vw, 5rem); font-weight: 200; line-height: 1; text-transform: uppercase; color: #fff; }
 .contact-modal h2 em { display: block; font-family: var(--script); font-size: 1em; font-weight: 400; font-style: normal; text-transform: none; color: #fff; }
 .contact-modal form { position: relative; display: flex; flex-direction: column; gap: 1.4rem; margin-top: 1.8rem; }
+.contact-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .contact-modal input, .contact-modal textarea {
   padding: .85rem 0 .5rem; border-bottom: 1px solid rgb(255 255 255 / 38%); background: transparent; color: #fff; font-size: 14px; outline: none; transition: border-color .3s;
 }
