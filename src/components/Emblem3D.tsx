@@ -150,7 +150,7 @@ export default function Emblem3D({ started }: { started: boolean }) {
       prevTime = now;
       if (document.hidden) return;
       const time = (now - startTime) / 1000;
-      if (startedRef.current) intro = Math.min(1, intro + delta / 1.8);
+      if (startedRef.current) intro = Math.min(1, intro + delta / 1.1);
 
       const goal = target();
       const ease = 1 - Math.pow(0.0015, delta);
