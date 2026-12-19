@@ -15,7 +15,8 @@ import workDotCom from "./assets/work-dotcom.jpg";
 import workBugTracker from "./assets/work-bugtracker.jpg";
 
 const NAME = "Prince Kumar Vishwakarma";
-const CONTACT_INBOX = "princevishwakarma06224@gmail.com";
+// Prefer setting VITE_FORMSUBMIT_ID (the random alias from FormSubmit after activation) to keep the email out of client code.
+const CONTACT_INBOX = import.meta.env.VITE_FORMSUBMIT_ID || "princevishwakarma06224@gmail.com";
 const GITHUB = "https://github.com/prince4u07";
 const NAV = [
   { label: "Home", id: "home" },
@@ -449,6 +450,7 @@ export default function App() {
   const ambient = useMemo(() => createAmbient(), []);
   const cursorRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
+  const lastSentRef = useRef(0);
 
   // Smooth scrolling, scroll-progress variables, reveal-on-view, and custom cursor.
   useEffect(() => {
@@ -559,28 +561,47 @@ export default function App() {
     window.setTimeout(() => lenisRef.current?.scrollTo(`#${id}`, { duration: 1.8 }), 350);
   };
 
-  // Messages are emailed through FormSubmit, so no mail app or backend is needed.
+  // Messages are emailed through FormSubmit, with honeypot spam filtering, input limits, and a short cooldown.
   const submitContact = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    if (String(data.get("_honey") ?? "").trim()) {
+      form.reset();
+      setContactStatus("sent");
+      return;
+    }
+    if (Date.now() - lastSentRef.current < 15000) {
+      setContactStatus("error");
+      return;
+    }
+    const name = String(data.get("name") ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, 100);
+    const phone = String(data.get("phone") ?? "").trim().slice(0, 25);
+    const email = String(data.get("email") ?? "").trim().slice(0, 150);
+    const message = String(data.get("message") ?? "").trim().slice(0, 2000);
+    if (!name || !email || !message) {
+      setContactStatus("error");
+      return;
+    }
     setContactStatus("sending");
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INBOX}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          name: data.get("name"),
-          phone: data.get("phone"),
-          email: data.get("email"),
-          message: data.get("message"),
-          _subject: `Portfolio message from ${data.get("name")}`,
+          name,
+          phone,
+          email,
+          message,
+          _honey: "",
+          _subject: `Portfolio message from ${name}`,
           _template: "table",
           _captcha: "false",
         }),
       });
       const result = await response.json();
       if (!response.ok || String(result.success) !== "true") throw new Error(result.message);
+      lastSentRef.current = Date.now();
       form.reset();
       setContactStatus("sent");
     } catch {
@@ -616,7 +637,7 @@ export default function App() {
         <ul>
           {SOCIAL.map((item) => (
             <li key={item.label}>
-              <a href={item.href} target="_blank" rel="noreferrer" aria-label={item.label}><span className="nav-chars"><Chars text={item.label} /></span></a>
+              <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.label}><span className="nav-chars"><Chars text={item.label} /></span></a>
               <Plus />
             </li>
           ))}
@@ -662,7 +683,7 @@ export default function App() {
         </div>
         <div className="menu-footer">
           <div><p>Location</p><span>Mumbai, India</span></div>
-          <div><p>Social</p><span>{SOCIAL.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}</span></div>
+          <div><p>Social</p><span>{SOCIAL.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}</span></div>
         </div>
       </div>
 
@@ -691,7 +712,7 @@ export default function App() {
               <p className="case-overview">{project.overview}</p>
               <div className="case-tags">
                 {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                {project.link && <a className="case-link" href={project.link} target="_blank" rel="noreferrer">View on GitHub <Plus /></a>}
+                {project.link && <a className="case-link" href={project.link} target="_blank" rel="noopener noreferrer">View on GitHub <Plus /></a>}
               </div>
             </div>
             <section className="case-specs">
@@ -741,10 +762,11 @@ export default function App() {
         </button>
         <h2>Get in <em>touch</em></h2>
         <form onSubmit={submitContact} onInput={() => contactStatus !== "idle" && setContactStatus("idle")}>
-          <input name="name" placeholder="Your full name" required />
-          <input name="phone" type="tel" placeholder="Phone number (optional)" />
-          <input name="email" type="email" placeholder="Your email address" required />
-          <textarea name="message" placeholder="Tell me about the role or project..." required />
+          <input className="contact-honey" name="_honey" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <input name="name" placeholder="Your full name" maxLength={100} required />
+          <input name="phone" type="tel" placeholder="Phone number (optional)" maxLength={25} />
+          <input name="email" type="email" placeholder="Your email address" maxLength={150} required />
+          <textarea name="message" placeholder="Tell me about the role or project..." maxLength={2000} required />
           <button type="submit" disabled={contactStatus === "sending"}>{contactStatus === "sending" ? "Sending…" : "Send Message"} <Plus /></button>
           <p className={`contact-status is-${contactStatus}`} role="status">
             {contactStatus === "sent" && "Thanks! Your message is on its way. I'll get back to you soon."}
@@ -981,7 +1003,7 @@ export default function App() {
             <span>© 2026 {NAME} · Mumbai, India</span>
             <div className="footer-links">
               {SOCIAL.map((item) => (
-                <a key={item.label} href={item.href} target="_blank" rel="noreferrer">{item.label}</a>
+                <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
               ))}
               <button type="button" onClick={() => lenisRef.current?.scrollTo("#home", { duration: 1.8 })}>Back to top ↑</button>
             </div>
